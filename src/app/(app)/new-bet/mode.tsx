@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 
-import { GradientTile } from '@/components/gradient-tile';
+import { OptionCard } from '@/components/option-card';
 import { WizardScreen } from '@/components/wizard-screen';
 import { type BetMode, useBetWizard } from '@/lib/bet-wizard-context';
 
@@ -15,19 +15,15 @@ export default function ModeScreen() {
   };
 
   return (
-    <WizardScreen title="Публично или лично?" onNext={handleNext} nextDisabled={!draft.mode} variant="dark">
-      <GradientTile
-        gradient="orange"
-        icon="globe-outline"
-        label="Публично"
+    <WizardScreen title="Публично или лично?" onNext={handleNext} nextDisabled={!draft.mode}>
+      <OptionCard
+        title="Публично"
         description="Видео-клятва и отчёты идут в общую ленту."
         selected={draft.mode === 'public'}
         onPress={() => choose('public')}
       />
-      <GradientTile
-        gradient="blue"
-        icon="lock-closed-outline"
-        label="Лично"
+      <OptionCard
+        title="Лично"
         description="Видно только тебе."
         selected={draft.mode === 'private'}
         onPress={() => choose('private')}

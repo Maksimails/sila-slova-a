@@ -1,17 +1,15 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { GradientTile } from '@/components/gradient-tile';
+import { OptionCard } from '@/components/option-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Colors, GradientOrder, Spacing } from '@/constants/theme';
+import { Colors, Spacing } from '@/constants/theme';
 
 type QuizOption<T extends string> = {
   value: T;
   label: string;
-  icon?: keyof typeof Ionicons.glyphMap;
 };
 
 type QuizStepProps<T extends string> = {
@@ -36,32 +34,30 @@ export function QuizStep<T extends string>({
   onSkip,
 }: QuizStepProps<T>) {
   return (
-    <ThemedView bg="screenDark" style={styles.container}>
+    <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
           <Pressable accessibilityRole="button" onPress={() => router.back()}>
-            <Ionicons name="chevron-back" size={22} color="#ffffff" />
+            <ThemedText type="subtitle">‹</ThemedText>
           </Pressable>
           <View style={styles.track}>
             <View style={[styles.fill, { width: `${(step / total) * 100}%` }]} />
           </View>
         </View>
 
-        <ThemedText type="small" color="textOnDark" style={styles.stepLabel}>
+        <ThemedText type="small" color="textSecondary" style={styles.stepLabel}>
           Вопрос {step} из {total}
         </ThemedText>
-        <ThemedText type="title" color="bg" style={styles.title}>
+        <ThemedText type="title" style={styles.title}>
           {title}
         </ThemedText>
 
         <View style={styles.options}>
           {options.map((option, index) => (
-            <GradientTile
+            <OptionCard
               key={option.value}
-              gradient={GradientOrder[index % GradientOrder.length]}
               number={index + 1}
-              icon={option.icon}
-              label={option.label}
+              title={option.label}
               selected={selected === option.value}
               onPress={() => {
                 onSelect(option.value);
@@ -72,7 +68,7 @@ export function QuizStep<T extends string>({
         </View>
 
         <Pressable accessibilityRole="button" onPress={onSkip} style={styles.skip}>
-          <ThemedText type="small" color="textOnDark">
+          <ThemedText type="small" color="textSecondary">
             Пропустить вопрос
           </ThemedText>
         </Pressable>
@@ -98,7 +94,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 4,
     borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: Colors.line,
     overflow: 'hidden',
   },
   fill: {
@@ -110,13 +106,13 @@ const styles = StyleSheet.create({
   },
   title: {
     marginTop: Spacing.one,
-    marginBottom: Spacing.five,
+    marginBottom: Spacing.four,
   },
   options: {
-    gap: Spacing.four,
+    gap: Spacing.two,
   },
   skip: {
-    marginTop: Spacing.five,
+    marginTop: Spacing.four,
     alignSelf: 'center',
   },
 });

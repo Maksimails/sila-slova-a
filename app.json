@@ -59,7 +59,7 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true,
-      "baseUrl": "/sila-slova-mobile"
+      "baseUrl": "/sila-slova-a"
     }
   }
 }

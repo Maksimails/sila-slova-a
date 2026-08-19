@@ -2,18 +2,18 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { Chip } from '@/components/chip';
-import { GradientTile } from '@/components/gradient-tile';
+import { OptionCard } from '@/components/option-card';
 import { ThemedText } from '@/components/themed-text';
 import { WizardScreen } from '@/components/wizard-screen';
-import { Spacing, type GradientName } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
 import { type HabitTier, type SkipMode, useBetWizard } from '@/lib/bet-wizard-context';
 
 const DURATION_OPTIONS = [21, 40, 100, 365];
 
-const TIERS: { value: HabitTier; title: string; description: string; gradient: GradientName; icon: 'leaf-outline' | 'flash-outline' | 'flame-outline' }[] = [
-  { value: 'light', title: 'Лайт', description: 'Можно пропускать до 2 дней в неделю.', gradient: 'teal', icon: 'leaf-outline' },
-  { value: 'normie', title: 'Норм', description: '1 пропуск в месяц.', gradient: 'gold', icon: 'flash-outline' },
-  { value: 'best_self', title: 'Лучшая Версия Себя', description: 'Ноль пропусков — любой промах проваливает ставку.', gradient: 'red', icon: 'flame-outline' },
+const TIERS: { value: HabitTier; title: string; description: string }[] = [
+  { value: 'light', title: 'Лайт', description: 'Можно пропускать до 2 дней в неделю.' },
+  { value: 'normie', title: 'Норм', description: '1 пропуск в месяц.' },
+  { value: 'best_self', title: 'Лучшая Версия Себя', description: 'Ноль пропусков — любой промах проваливает ставку.' },
 ];
 
 const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
@@ -54,9 +54,9 @@ export default function HabitFieldsScreen() {
   };
 
   return (
-    <WizardScreen title="Срок и уровень" onNext={handleNext} nextDisabled={!canProceed} variant="dark">
+    <WizardScreen title="Срок и уровень" onNext={handleNext} nextDisabled={!canProceed}>
       <View style={styles.section}>
-        <ThemedText type="label" color="textOnDark">
+        <ThemedText type="label" color="textSecondary">
           Срок (минимум 21 день)
         </ThemedText>
         <View style={styles.chipRow}>
@@ -72,15 +72,13 @@ export default function HabitFieldsScreen() {
       </View>
 
       <View style={styles.section}>
-        <ThemedText type="label" color="textOnDark">
+        <ThemedText type="label" color="textSecondary">
           Уровень
         </ThemedText>
         {TIERS.map((tier) => (
-          <GradientTile
+          <OptionCard
             key={tier.value}
-            gradient={tier.gradient}
-            icon={tier.icon}
-            label={tier.title}
+            title={tier.title}
             description={tier.description}
             selected={draft.habitTier === tier.value}
             onPress={() => chooseTier(tier.value)}
@@ -90,21 +88,17 @@ export default function HabitFieldsScreen() {
 
       {needsSkipMode && (
         <View style={styles.section}>
-          <ThemedText type="label" color="textOnDark">
+          <ThemedText type="label" color="textSecondary">
             Режим пропусков
           </ThemedText>
-          <GradientTile
-            gradient="purple"
-            icon="calendar-outline"
-            label="Заранее"
+          <OptionCard
+            title="Заранее"
             description="Выбери день недели, который всегда можно пропустить."
             selected={draft.skipMode === 'predeclared'}
             onPress={() => chooseSkipMode('predeclared')}
           />
-          <GradientTile
-            gradient="blue"
-            icon="shuffle-outline"
-            label="По ситуации"
+          <OptionCard
+            title="По ситуации"
             description="Пропуск засчитывается автоматически, когда случится."
             selected={draft.skipMode === 'flexible'}
             onPress={() => chooseSkipMode('flexible')}
@@ -114,7 +108,7 @@ export default function HabitFieldsScreen() {
 
       {needsWeekdayPicker && (
         <View style={styles.section}>
-          <ThemedText type="label" color="textOnDark">
+          <ThemedText type="label" color="textSecondary">
             Разрешённые дни пропуска
           </ThemedText>
           <View style={styles.chipRow}>
